@@ -1,0 +1,12 @@
+[package]
+name = "infinity-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+infinity-types = { path = "../infinity-types" }
+
+[lints]
+workspace = true

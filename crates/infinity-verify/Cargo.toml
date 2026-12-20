@@ -1,0 +1,17 @@
+[package]
+name = "infinity-verify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ai = { path = "../infinity-ai" }
+infinity-ast = { path = "../infinity-ast" }
+infinity-codegen = { path = "../infinity-codegen" }
+infinity-ir = { path = "../infinity-ir" }
+infinity-runtime = { path = "../infinity-runtime" }
+infinity-types = { path = "../infinity-types" }
+infinity-vm = { path = "../infinity-vm" }
+
+[lints]
+workspace = true

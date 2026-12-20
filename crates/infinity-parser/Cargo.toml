@@ -1,0 +1,12 @@
+[package]
+name = "infinity-parser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+infinity-lexer = { path = "../infinity-lexer" }
+
+[lints]
+workspace = true

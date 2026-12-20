@@ -1,0 +1,26 @@
+[package]
+name = "infinity-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "infinity"
+path = "src/main.rs"
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+infinity-ai = { path = "../infinity-ai" }
+infinity-parser = { path = "../infinity-parser" }
+infinity-semantics = { path = "../infinity-semantics" }
+infinity-ir = { path = "../infinity-ir" }
+infinity-optimizer = { path = "../infinity-optimizer" }
+infinity-codegen = { path = "../infinity-codegen" }
+infinity-vm = { path = "../infinity-vm" }
+infinity-verify = { path = "../infinity-verify" }
+infinity-package = { path = "../infinity-package" }
+infinity-lsp = { path = "../infinity-lsp" }
+infinity-runtime = { path = "../infinity-runtime" }
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+fn main() -> String {
+    match infer("Summarize why program invariants matter in one sentence.") {
+        Ok(completion) => completion,
+        Err(reason) => reason,
+    }
+}

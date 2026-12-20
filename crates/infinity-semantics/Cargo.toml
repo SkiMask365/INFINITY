@@ -1,0 +1,13 @@
+[package]
+name = "infinity-semantics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+infinity-hir = { path = "../infinity-hir" }
+infinity-types = { path = "../infinity-types" }
+
+[lints]
+workspace = true

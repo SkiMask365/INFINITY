@@ -1,0 +1,15 @@
+[package]
+name = "infinity-codegen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+infinity-ir = { path = "../infinity-ir" }
+infinity-types = { path = "../infinity-types" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

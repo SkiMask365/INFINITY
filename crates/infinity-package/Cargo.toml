@@ -1,0 +1,11 @@
+[package]
+name = "infinity-package"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+toml = "0.8"
+
+[lints]
+workspace = true

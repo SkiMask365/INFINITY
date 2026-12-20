@@ -1,0 +1,12 @@
+[package]
+name = "infinity-lsp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infinity-ast = { path = "../infinity-ast" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

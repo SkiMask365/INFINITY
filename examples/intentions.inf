@@ -1,0 +1,12 @@
+// Choose the first candidate that satisfies both conditions.
+intent even_at_least(x: Int) -> Int {
+    requires x >= 0;
+    candidate x;
+    candidate x + 1;
+    ensures result >= x;
+    ensures result % 2 == 0;
+}
+
+fn main() -> Int {
+    even_at_least(41)
+}

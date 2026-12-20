@@ -1,0 +1,45 @@
+mod arithmetic {
+    fn double(value: Int) -> Int { value * 2 }
+}
+
+struct Box<T> { value: T }
+enum Reading<T> { Available(T), Missing }
+
+trait Score {
+    fn score(value: Self) -> Int;
+}
+
+impl Score for Box<Int> {
+    fn score(value: Self) -> Int { value.value }
+}
+
+fn identity<T>(value: T) -> T { value }
+
+async fn fetch(seed: Int) -> Reading<Int> {
+    Reading::Available(arithmetic::double(seed))
+}
+
+async fn missing() -> Reading<Int> {
+    Reading::Missing()
+}
+
+fn main() -> Int {
+    let mut baseline = 10;
+    let add_baseline = |n: Int| { baseline + n };
+    while baseline < 20 {
+        baseline = baseline + 1;
+    }
+
+    let readings = await join(fetch(21), missing());
+    let first = match readings.first {
+        Reading::Available(n) => Some(n),
+        Reading::Missing() => None(),
+    };
+    let second: Result<Int, String> = match readings.second {
+        Reading::Available(n) => Ok(n),
+        Reading::Missing() => Err("no reading"),
+    };
+    assert(match second { Ok(_) => false, Err(reason) => len(reason) == 10 });
+    let measured = match first { Some(n) => n, None() => 0 };
+    Score::score(identity(Box(add_baseline(measured))))
+}
